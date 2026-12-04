@@ -7,7 +7,7 @@ digits =string.digits
 special =string.punctuation
 all_chars = letter+letters+digits+special
 
-print("=============Generate Password=============")
+
 def generate_password(length: int) -> str:
     """Generate a cryptographically secure random password."""
     if length < 8:
