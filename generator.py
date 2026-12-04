@@ -60,3 +60,15 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# __name__ is a special built-in variable that Python 
+# automatically sets for every file:
+
+# If you run a Python file directly (e.g., python my_script.py), 
+# Python sets __name__ = "__main__" inside that script.
+
+# If the file is imported as a module into another script, 
+# __name__ is set to the module's name (e.g., "my_script").
+# When another file imports it (e.g., import generator or 
+# from generator import generate_password),
+# Python sets __name__ to "generator" (the file's name).
