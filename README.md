@@ -4,13 +4,13 @@ A simple, lightweight Python CLI script for generating cryptographically secure 
 
 ## Features
 
-- Uses Python's built-in `secrets` module for cryptographically strong random character selection.
-- Generates passwords using a combination of:
+- Uses Python's built-in `secrets` module (`secrets.choice` and `secrets.SystemRandom().shuffle`) for cryptographically strong random character selection.
+- Guarantees at least one character from each category:
   - Lowercase letters (`a-z`)
   - Uppercase letters (`A-Z`)
   - Digits (`0-9`)
   - Special characters (`string.punctuation`)
-- Interactive prompt for custom password length.
+- Interactive prompt with input validation (requires a whole number and enforces a minimum length of 8).
 - Zero external dependencies (uses only the Python standard library).
 
 ## Prerequisites
@@ -32,21 +32,29 @@ A simple, lightweight Python CLI script for generating cryptographically secure 
    python generator.py
    ```
 
-3. Enter the desired password length when prompted.
+3. Enter the desired password length (minimum 8) when prompted.
 
 ### Example Output
 
+![Example Output](assets/example-output.png)
+
 ```text
-=============Generate Password=============
-Enter the length required : 16
-Password :  k8#P!v2Qx9@Lm$4Z
-length :  16
+============= Generate Password =============
+Enter the length required (min 8): 3
+Please enter a number >= 8.
+Enter the length required (min 8): 4
+Please enter a number >= 8.
+Enter the length required (min 8): 8
+Password : I1)r\2&A
+Length : 8
 ```
 
 ## Project Structure
 
 ```text
 Password-generator/
-├── generator.py   # Main password generator script
-└── README.md      # Project documentation
+├── assets/
+│   └── example-output.png   # Example terminal output screenshot
+├── generator.py             # Main password generator script
+└── README.md                # Project documentation
 ```
